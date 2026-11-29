@@ -7,6 +7,7 @@ A slide-style web page for pitching Black Belt-level Lean Six Sigma (DMAIC / DMA
 - **On iPad or phone:** turn on GitHub Pages (repo **Settings → Pages → Deploy from branch → `main` / root**). The page will then be at `https://samriddha-basu-cloud.github.io/Six-Sigma-SIOM/`.
 
 ## Using the deck
+- Light / dark mode: the sun-moon button in the header. It follows the device setting until you choose, then remembers your choice.
 - Next / previous: arrow buttons, ← → keys, or swipe on touch screens.
 - **Contents** (top right) jumps to any slide; **Contact** jumps to the last slide.
 - Each slide has its own link, e.g. `index.html#7` opens the project ideas.

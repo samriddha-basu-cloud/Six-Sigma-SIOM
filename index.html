@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
+<script>
+  (function(){var t;try{t=localStorage.getItem("s2c2-theme")}catch(e){}
+  if(t!=="dark"&&t!=="light"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}
+  document.documentElement.setAttribute("data-theme",t);})();
+</script>
 <title>SIOM Nashik · S2C2 · Six Sigma Consulting Projects 2027</title>
 <link rel="icon" href="assets/s2c2-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +21,8 @@
     --radius:16px; --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05);
     --shadow-lg:0 2px 4px rgba(0,0,0,.04),0 16px 40px rgba(0,0,0,.09);
     --header-h:62px; --footer-h:64px; --ease:cubic-bezier(.2,.75,.2,1);
+    --glass:rgba(255,255,255,.88); --hover-line:#cfcfca; --dot:#d6d6d1; --dot-hover:#bdbdb7;
+    color-scheme:light;
   }
   *{box-sizing:border-box}
   html,body{height:100%;margin:0}
@@ -27,7 +34,7 @@
   img.blend{mix-blend-mode:multiply}
 
   /* ---------- intro loader ---------- */
-  .intro{position:fixed;inset:0;z-index:100;background:#fff;display:grid;place-items:center;transition:opacity .6s ease,visibility 0s .6s}
+  .intro{position:fixed;inset:0;z-index:100;background:var(--surface);display:grid;place-items:center;transition:opacity .6s ease,visibility 0s .6s}
   .intro.done{opacity:0;visibility:hidden}
   .intro-inner{display:flex;flex-direction:column;align-items:center;gap:14px;animation:introIn .8s var(--ease) both}
   .intro img{width:150px;height:auto}
@@ -39,7 +46,7 @@
   /* ---------- header ---------- */
   header{position:fixed;inset:0 0 auto 0;height:calc(var(--header-h) + env(safe-area-inset-top));
     padding:env(safe-area-inset-top) 16px 0;display:flex;align-items:center;gap:12px;
-    background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);z-index:20}
+    background:var(--glass);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);z-index:20}
   .brand{display:flex;align-items:center;gap:10px;min-width:0;background:none;border:0;padding:0}
   .brand img{display:block}
   .brand .siom-h{height:32px;width:auto}
@@ -49,7 +56,7 @@
   .brand .sub{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid var(--line);padding-left:10px}
   .spacer{flex:1}
   .hbtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px;transition:transform .2s var(--ease),box-shadow .2s,border-color .2s}
-  .hbtn:hover{border-color:#cfcfca;box-shadow:var(--shadow)}
+  .hbtn:hover{border-color:var(--hover-line);box-shadow:var(--shadow)}
   .hbtn:active{transform:scale(.96)}
   .hbtn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
   .progress{position:absolute;left:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .5s var(--ease)}
@@ -85,7 +92,7 @@
   .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
   .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
-  .card.lift:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#dcdcd7}
+  .card.lift:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--hover-line)}
   .card p{margin:0;color:var(--muted);font-size:15px}
   .icon{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:14px;transition:transform .35s var(--ease)}
   .card.lift:hover .icon{transform:rotate(-6deg) scale(1.08)}
@@ -106,11 +113,11 @@
   .cover-logos .vr{width:1px;height:56px;background:var(--line)}
   .cover-logo-text{font-size:28px;font-weight:800;color:var(--accent)}
   .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px}
-  .pill{border:1px solid var(--line);background:rgba(255,255,255,.8);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
+  .pill{border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
   .pill b{color:var(--accent);font-weight:650}
   .cta-row{display:flex;flex-wrap:wrap;gap:10px}
   .btn{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 18px;font-size:15px;font-weight:600;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px;transition:transform .2s var(--ease),box-shadow .25s,border-color .25s}
-  .btn:hover{box-shadow:var(--shadow);border-color:#cfcfca}
+  .btn:hover{box-shadow:var(--shadow);border-color:var(--hover-line)}
   .btn:active{transform:scale(.97)}
   .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
   .btn.primary:hover{box-shadow:0 8px 24px rgba(176,18,47,.28)}
@@ -141,7 +148,7 @@
   @keyframes draw{to{transform:scaleX(1)}}
   .phase{position:relative;z-index:1;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);text-align:left;transition:transform .3s var(--ease),box-shadow .3s}
   .phase:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
-  .phase .letter{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-weight:800;display:grid;place-items:center;font-size:18px;margin-bottom:12px;box-shadow:0 0 0 6px #fff}
+  .phase .letter{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-weight:800;display:grid;place-items:center;font-size:18px;margin-bottom:12px;box-shadow:0 0 0 6px var(--surface)}
   .phase .when{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
   .phase ul{margin:8px 0 0;padding-left:16px;color:var(--muted);font-size:14px}
   .phase li{margin:2px 0}
@@ -177,12 +184,12 @@
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:500;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,transform .15s}
   .chip:active{transform:scale(.95)}
-  .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
   .chip .n{opacity:.6;margin-left:4px;font-weight:400}
   .count{font-size:13px;color:var(--faint)}
   .plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .proj{background:var(--surface);border:1px solid var(--line);border-radius:14px;text-align:left;padding:14px 16px;width:100%;display:block;transition:border-color .2s,box-shadow .25s,transform .25s var(--ease)}
-  .proj:hover{border-color:#d4d4cf;box-shadow:var(--shadow);transform:translateY(-2px)}
+  .proj:hover{border-color:var(--hover-line);box-shadow:var(--shadow);transform:translateY(-2px)}
   .proj.in{animation:rise .45s var(--ease) backwards;animation-delay:calc(var(--i,0) * 25ms)}
   .proj-top{display:flex;align-items:flex-start;gap:10px}
   .proj-title{font-weight:600;font-size:15px;flex:1}
@@ -206,11 +213,12 @@
   /* logos */
   .logos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
   .logo{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:120px;text-align:center;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
-  .logo:hover{transform:translateY(-4px) scale(1.02);box-shadow:var(--shadow-lg);border-color:#dcdcd7}
+  .logo:hover{transform:translateY(-4px) scale(1.02);box-shadow:var(--shadow-lg);border-color:var(--hover-line)}
   .logo .mark{height:48px;width:100%;display:flex;align-items:center;justify-content:center}
-  .logo img{max-height:48px;max-width:88%;object-fit:contain;animation:fadeIn .5s ease both}
+  .logo img{max-height:48px;max-width:88%;object-fit:contain;animation:fadeIn .5s ease both;filter:drop-shadow(0 2px 3px rgba(0,0,0,.16)) drop-shadow(0 6px 12px rgba(0,0,0,.10));transition:filter .3s}
+  .logo:hover img{filter:drop-shadow(0 3px 5px rgba(0,0,0,.2)) drop-shadow(0 10px 18px rgba(0,0,0,.14))}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-  .mono{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#fafaf8,#efefec);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;color:var(--muted);font-size:15px;letter-spacing:.02em}
+  .mono{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#fafaf8,#efefec);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;color:var(--muted);font-size:15px;letter-spacing:.02em;box-shadow:0 3px 8px rgba(0,0,0,.08),0 8px 18px rgba(0,0,0,.06)}
   .logo .nm{font-size:12.5px;font-weight:500;line-height:1.3;color:var(--ink)}
 
   /* team */
@@ -238,7 +246,7 @@
 
   /* ---------- footer nav ---------- */
   footer{position:fixed;inset:auto 0 0 0;height:calc(var(--footer-h) + env(safe-area-inset-bottom));padding:0 16px env(safe-area-inset-bottom);
-    display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:20}
+    display:flex;align-items:center;gap:12px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:20}
   .navbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;flex:0 0 auto;transition:transform .2s var(--ease),background .2s,box-shadow .2s}
   .navbtn:hover:not(:disabled){box-shadow:var(--shadow)}
   .navbtn:active:not(:disabled){transform:scale(.92)}
@@ -248,8 +256,8 @@
   .navbtn.nudge{animation:nudge 1.8s ease-in-out 2.2s 2}
   @keyframes nudge{0%,100%{transform:none}50%{transform:translateX(5px)}}
   .dots{flex:1;display:flex;justify-content:center;gap:6px;align-items:center;min-width:0}
-  .dot{width:8px;height:8px;border-radius:50%;background:#d6d6d1;border:0;padding:0;transition:all .35s var(--ease)}
-  .dot:hover{background:#bdbdb7}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--dot);border:0;padding:0;transition:all .35s var(--ease)}
+  .dot:hover{background:var(--dot-hover)}
   .dot[aria-current="true"]{width:26px;border-radius:999px;background:var(--accent)}
   .slide-name{font-size:13px;color:var(--muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:180px}
   .counter{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums;width:180px;text-align:right}
@@ -292,6 +300,43 @@
   }
   @media (min-width:721px){ .phase .more{display:none} }
   @media (max-width:380px){ .logos{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+  /* ---------- theme toggle ---------- */
+  .theme-btn{padding:7px 10px}
+  .theme-btn svg{transition:transform .5s var(--ease)}
+  .theme-btn:active svg{transform:rotate(40deg) scale(.9)}
+  [data-theme="dark"] .theme-btn .moon,[data-theme="light"] .theme-btn .sun{display:none}
+  html.theming, html.theming *{transition:background-color .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease!important}
+
+  /* ---------- dark theme ---------- */
+  [data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0e0f12; --surface:#17181d; --ink:#ececef; --muted:#a4a7ae; --faint:#73767e;
+    --line:#2a2c33; --accent:#ef4d67; --accent-2:#ff6b5e; --accent-soft:rgba(239,77,103,.15);
+    --ok:#4ade80; --ok-soft:rgba(74,222,128,.10);
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 6px 20px rgba(0,0,0,.28);
+    --shadow-lg:0 2px 4px rgba(0,0,0,.4),0 16px 40px rgba(0,0,0,.5);
+    --glass:rgba(20,21,26,.82); --hover-line:#3d4049; --dot:#363940; --dot-hover:#4b4e57;
+  }
+  [data-theme="dark"] img.blend{mix-blend-mode:normal}
+  [data-theme="dark"] .siom-h,[data-theme="dark"] .siom-c,[data-theme="dark"] .s2c2-h,
+  [data-theme="dark"] .s2c2-c,[data-theme="dark"] .team-head img,[data-theme="dark"] .intro img{background:#fff;border-radius:10px;padding:3px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+  [data-theme="dark"] .s2c2-c,[data-theme="dark"] .intro img{border-radius:16px;padding:6px}
+  [data-theme="dark"] .note.ok{color:#bbf7d0;border-color:rgba(74,222,128,.28)}
+  [data-theme="dark"] .note.ok b{color:#dcfce7}
+  [data-theme="dark"] .note.soft{border-color:#3d4049}
+  [data-theme="dark"] .badge.dmadv{background:rgba(129,140,248,.16);color:#a5b4fc}
+  [data-theme="dark"] .act:hover{border-color:rgba(239,77,103,.4)}
+  [data-theme="dark"] .mono{background:linear-gradient(135deg,#1f2127,#25272e);box-shadow:0 3px 8px rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.3)}
+  [data-theme="dark"] .logo .mark.has-img{width:auto;max-width:92%;height:auto;min-height:48px;background:#fff;border-radius:10px;padding:6px 12px;box-shadow:0 2px 4px rgba(0,0,0,.4),0 8px 20px rgba(0,0,0,.45)}
+  [data-theme="dark"] .logo .mark.has-img img{max-height:38px;max-width:100%;filter:none}
+  [data-theme="dark"] .blob{opacity:.16}
+  [data-theme="dark"] .blob.b1{background:#9f1239}
+  [data-theme="dark"] .blob.b2{background:#9a3412}
+  [data-theme="dark"] .blob.b3{background:#1e3a8a}
+  [data-theme="dark"] .overlay{background:rgba(0,0,0,.5)}
+  [data-theme="dark"] .menu{border:1px solid var(--line)}
+
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}
     .slide .rv{opacity:1!important}
@@ -315,6 +360,10 @@
     <span class="sub">Six Sigma Consulting Projects · 2027</span>
   </button>
   <div class="spacer"></div>
+  <button class="hbtn theme-btn" id="themeToggle" aria-label="Switch to dark mode" title="Switch theme">
+    <svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
   <button class="hbtn" id="openMenu" aria-haspopup="dialog" aria-controls="overlay">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
     <span class="hide-sm">Contents</span>
@@ -731,14 +780,24 @@ const COMPANIES = [
   {n:"TVS Supply Chain Solutions", d:"tvsscs.com"},
   {n:"Rishabh Instruments", logo:"https://rishabh.co.in/uploads/company/LogoWithBox_1.svg", d:"rishabh.co.in"},
   {n:"Mantra Softech", logo:"https://www.mantratec.com/Assets/Images/logo.svg", d:"mantratec.com"},
-  {n:"Caprihans", d:"caprihansindia.com"},
+  {n:"Caprihans"},
   {n:"Koso India"},{n:"Lohia Group"},{n:"AMT Group"},{n:"Trade Winds Consulting"},
-  {n:"Yash High Voltage Capacitor Components"},{n:"Genext Precision Autotech"},{n:"Prathamesh"},
-  {n:"NSK Industries"},{n:"Supreme Technocrats"},{n:"Samtech"},{n:"PMEA"},{n:"BajajSons"},
-  {n:"Gogate Electrosystems"},{n:"Roys Cable"},{n:"Heramb Polyflakes"},{n:"Locksmiths Industries"},
-  {n:"Nitesh Auto Engineering"},{n:"P.M. Electro Auto"},{n:"Satish Injecto Plast"},
-  {n:"Yogeshwar Engineering (Carbide India)"},{n:"Timus"},{n:"Halder Venture"},
-  {n:"Abhijeet Technoplast"},{n:"Bhagwati Industries"}
+  {n:"Yash High Voltage Capacitor Components", logo:["https://5.imimg.com/data5/SELLER/Logo/2024/1/375975414/JJ/ZZ/NP/204041082/yhvcc-new-logo-inclusive-png-250x250.png","https://5.imimg.com/data5/SELLER/Logo/2024/1/375975414/JJ/ZZ/NP/204041082/yhvcc-new-logo-inclusive-png-120x120.png"]},
+  {n:"Genext Precision Autotech"},{n:"Prathamesh"},
+  {n:"NSK Industries", logo:["https://2.imimg.com/data2/OQ/YF/MY-2587574/nsk-industries-nashik-logo-250x250.jpg","https://2.imimg.com/data2/OQ/YF/MY-2587574/nsk-industries-nashik-logo-120x120.jpg"]},
+  {n:"Supreme Technocrats"},
+  {n:"Samtech", logo:"https://samtechnsk.com/wp-content/uploads/2025/05/image-10.png", d:"samtechnsk.com"},
+  {n:"PMEA", logo:["https://pmealtd.com/assets/upload/logo.png","https://pmealtd.com/assets/images/logo.png"], d:"pmealtd.com"},
+  {n:"Bajaj Sons", logo:["https://5.imimg.com/data5/SELLER/Default/2023/8/334164034/EO/JA/FJ/28080998/screenshot-2023-08-11-182047xxxxx-250x250.png","https://5.imimg.com/data5/SELLER/Default/2023/8/334164034/EO/JA/FJ/28080998/screenshot-2023-08-11-182047xxxxx-125x125.png"]},
+  {n:"Gogate Electrosystems", logo:["https://gogate.in/wp-content/uploads/2020/08/final-logo-1-1024x342-1.png","https://gogate.in/wp-content/uploads/2020/08/final-logo-2-1024x397-1-300x116.png"], d:"gogate.in"},
+  {n:"Roys Cable"},{n:"Heramb Polyflakes"},
+  {n:"Locksmiths Industries", logo:["https://5.imimg.com/data5/SELLER/Logo/2024/11/466566066/WC/ZC/RN/162402485/untitled-design-250x250.png","https://5.imimg.com/data5/SELLER/Logo/2024/11/466566066/WC/ZC/RN/162402485/untitled-design-120x120.png"]},
+  {n:"Nitesh Auto Engineering"},
+  {n:"P.M. Electro Auto", logo:["https://pmealtd.com/assets/upload/logo.png","https://pmealtd.com/assets/images/logo.png"], d:"pmealtd.com"},
+  {n:"Satish Injecto Plast", logo:["https://5.imimg.com/data5/SELLER/Logo/2026/10/655178673/SS/GU/VG/1073669/1661922148897-250x250.png","https://5.imimg.com/data5/SELLER/Logo/2026/10/655178673/SS/GU/VG/1073669/1661922148897-120x120.png"]},
+  {n:"Yogeshwar Engineering (Carbide India)", logo:["https://3.imimg.com/data3/CH/GW/MY-979387/yogeshwar-engineering-private-limited-logo-250x250.png","https://3.imimg.com/data3/CH/GW/MY-979387/yogeshwar-engineering-private-limited-logo-120x120.png"]},
+  {n:"Timus", logo:["https://4.imimg.com/data4/SR/NU/MY-2/timus_logo-1000x1000.jpg","https://4.imimg.com/data4/LE/RN/MY-11747460/timus-concepts-private-limited-120x120.jpg"]},
+  {n:"Halder Venture"},{n:"Abhijeet Technoplast"},{n:"Bhagwati Industries"}
 ];
 
 /* ===================== HELPERS ===================== */
@@ -817,9 +876,9 @@ logosEl.innerHTML = COMPANIES.map((c,i) => `<div class="logo rv pop"><div class=
 COMPANIES.forEach((c,i) => {
   const s = slug(c.n);
   const srcs = ["png","svg","jpg","webp"].map(x => ({src:`logos/${s}.${x}`}));
-  if (c.logo) srcs.push({src:c.logo});
+  [].concat(c.logo || []).forEach(src => srcs.push({src}));
   if (c.d) srcs.push({src:`https://www.google.com/s2/favicons?domain=${c.d}&sz=128`, min:48});
-  tryImages(srcs, img => { img.alt = c.n + " logo"; img.decoding = "async"; const m = $(`.mark[data-i="${i}"]`); m.innerHTML = ""; m.appendChild(img); });
+  tryImages(srcs, img => { img.alt = c.n + " logo"; img.decoding = "async"; const m = $(`.mark[data-i="${i}"]`); m.innerHTML = ""; m.classList.add("has-img"); m.appendChild(img); });
 });
 
 /* ===================== TEAM ===================== */
@@ -842,6 +901,25 @@ $("#team").innerHTML = TEAM.map(m => {
       <a class="act" href="${wa}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(m.n)}">${ic.wa}Chat</a>
     </div></div>`;
 }).join("");
+
+/* ===================== THEME ===================== */
+const root = document.documentElement, themeBtn = $("#themeToggle"), themeMeta = $('meta[name="theme-color"]');
+function applyTheme(t, persist){
+  root.classList.add("theming");
+  root.setAttribute("data-theme", t);
+  themeMeta.setAttribute("content", t === "dark" ? "#0e0f12" : "#ffffff");
+  themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  if (persist) { try { localStorage.setItem("s2c2-theme", t); } catch(e) {} }
+  setTimeout(() => root.classList.remove("theming"), 400);
+}
+applyTheme(root.getAttribute("data-theme") || "light", false);
+themeBtn.addEventListener("click", () => applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true));
+try {
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => {
+    let saved = null; try { saved = localStorage.getItem("s2c2-theme"); } catch(_) {}
+    if (!saved) applyTheme(e.matches ? "dark" : "light", false);
+  });
+} catch(e) {}
 
 /* ===================== TIMELINE ===================== */
 $("#timeline").addEventListener("click", e => {

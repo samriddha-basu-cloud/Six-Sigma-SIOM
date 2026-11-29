@@ -43,7 +43,7 @@ To add the SIOM logo, save it as `assets/siom-logo.png` or `assets/siom-logo.web
 | Supreme Technocrats | `supreme-technocrats.png` |
 | Samtech | `samtech.png` |
 | PMEA | `pmea.png` |
-| BajajSons | `bajajsons.png` |
+| Bajaj Sons | `bajaj-sons.png` |
 | Gogate Electrosystems | `gogate-electrosystems.png` |
 | Roys Cable | `roys-cable.png` |
 | Heramb Polyflakes | `heramb-polyflakes.png` |
