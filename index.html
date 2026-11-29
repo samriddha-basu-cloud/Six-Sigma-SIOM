@@ -334,7 +334,7 @@
 
   /* ================= LIQUID GLASS ================= */
   :root{
-    --bg:#eef0f5; --surface:rgba(255,255,255,.30); --line:rgba(15,23,42,.08);
+    --bg:#fbf6f7; --surface:rgba(255,255,255,.30); --line:rgba(15,23,42,.08);
     --glass-fill:linear-gradient(135deg,rgba(255,255,255,.46),rgba(255,255,255,.16) 45%,rgba(255,255,255,.24));
     --glass-fill-hover:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.26) 45%,rgba(255,255,255,.34));
     --glass-strong:rgba(255,255,255,.42);
@@ -348,7 +348,7 @@
     --spring:cubic-bezier(.34,1.56,.64,1);
   }
   [data-theme="dark"]{
-    --bg:#07080c; --surface:rgba(255,255,255,.06); --line:rgba(255,255,255,.09);
+    --bg:#0a090b; --surface:rgba(255,255,255,.06); --line:rgba(255,255,255,.09);
     --glass-fill:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 45%,rgba(255,255,255,.05));
     --glass-fill-hover:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.06) 45%,rgba(255,255,255,.09));
     --glass-strong:rgba(18,19,26,.42);
@@ -363,22 +363,22 @@
   img.blend{mix-blend-mode:normal}
 
   /* liquid background */
-  .liquid{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:
-    radial-gradient(1200px 700px at 15% -10%,rgba(255,255,255,.7),transparent 60%),linear-gradient(180deg,#f4f5f9,#eceef4)}
-  [data-theme="dark"] .liquid{background:radial-gradient(1200px 700px at 15% -10%,rgba(60,70,110,.25),transparent 60%),linear-gradient(180deg,#0a0b10,#06070a)}
-  .liquid i{position:absolute;display:block;filter:blur(46px);opacity:.62;border-radius:42% 58% 63% 37%/41% 44% 56% 59%;
-    animation:morph 16s ease-in-out infinite,drift 24s ease-in-out infinite alternate;will-change:transform,border-radius}
-  .liquid .l1{width:48vmax;height:48vmax;left:-12vmax;top:-14vmax;background:#ffa3b8}
-  .liquid .l2{width:42vmax;height:42vmax;right:-10vmax;top:-6vmax;background:#93d5ff;animation-duration:19s,28s;animation-delay:-4s,-6s}
-  .liquid .l3{width:40vmax;height:40vmax;left:28vw;top:38vh;background:#cbb8ff;animation-duration:22s,30s;animation-delay:-9s,-3s}
-  .liquid .l4{width:34vmax;height:34vmax;right:6vw;bottom:-14vmax;background:#ffd49a;animation-duration:18s,26s;animation-delay:-2s,-12s}
-  .liquid .l5{width:30vmax;height:30vmax;left:-8vmax;bottom:-10vmax;background:#9ff0d0;animation-duration:20s,32s;animation-delay:-7s,-9s}
-  [data-theme="dark"] .liquid i{opacity:.42}
-  [data-theme="dark"] .liquid .l1{background:#8a1534}
-  [data-theme="dark"] .liquid .l2{background:#0e4a80}
-  [data-theme="dark"] .liquid .l3{background:#45238a}
-  [data-theme="dark"] .liquid .l4{background:#6b320d}
-  [data-theme="dark"] .liquid .l5{background:#0d5a45}
+  .liquid{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+    background:radial-gradient(1100px 700px at 85% -10%,rgba(255,226,231,.75),transparent 60%),linear-gradient(180deg,#fefbfb,#faf3f4)}
+  [data-theme="dark"] .liquid{background:radial-gradient(1100px 700px at 85% -10%,rgba(90,18,34,.28),transparent 60%),linear-gradient(180deg,#0c0a0c,#080709)}
+  .liquid i{position:absolute;display:block;filter:blur(60px);opacity:.55;border-radius:42% 58% 63% 37%/41% 44% 56% 59%;
+    animation:morph 18s ease-in-out infinite,drift 30s ease-in-out infinite alternate;will-change:transform,border-radius}
+  .liquid .l1{width:48vmax;height:48vmax;left:-12vmax;top:-14vmax;background:#ffdce2}
+  .liquid .l2{width:42vmax;height:42vmax;right:-10vmax;top:-6vmax;background:#ffeef0;animation-duration:21s,34s;animation-delay:-4s,-6s}
+  .liquid .l3{width:40vmax;height:40vmax;left:28vw;top:38vh;background:#fde3e7;animation-duration:24s,36s;animation-delay:-9s,-3s}
+  .liquid .l4{width:34vmax;height:34vmax;right:6vw;bottom:-14vmax;background:#fff4f5;animation-duration:20s,32s;animation-delay:-2s,-12s}
+  .liquid .l5{width:30vmax;height:30vmax;left:-8vmax;bottom:-10vmax;background:#fbe6e9;animation-duration:22s,38s;animation-delay:-7s,-9s}
+  [data-theme="dark"] .liquid i{opacity:.36}
+  [data-theme="dark"] .liquid .l1{background:#3a0e18}
+  [data-theme="dark"] .liquid .l2{background:#24090f}
+  [data-theme="dark"] .liquid .l3{background:#2e0b14}
+  [data-theme="dark"] .liquid .l4{background:#1a0a0e}
+  [data-theme="dark"] .liquid .l5{background:#2a0c13}
   @keyframes morph{
     0%,100%{border-radius:42% 58% 63% 37%/41% 44% 56% 59%}
     25%{border-radius:63% 37% 46% 54%/56% 62% 38% 44%}
@@ -421,13 +421,14 @@
   .intro{background:var(--glass-strong);-webkit-backdrop-filter:blur(40px) saturate(180%);backdrop-filter:blur(40px) saturate(180%)}
   .siom-h,.siom-c{background:#fff;border-radius:10px;padding:3px 6px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 
-  /* logos: white tile behind every logo, with shadow, in both themes */
+  /* logos: no tile, just a soft shadow behind each logo */
   .logo .mark{height:56px;width:100%}
-  .logo .mark.has-img{width:86%;height:56px;background:#fff;border-radius:12px;padding:8px 10px;
-    box-shadow:inset 0 0 0 1px rgba(0,0,0,.04),0 2px 4px rgba(0,0,0,.08),0 8px 20px rgba(0,0,0,.12);transition:transform .35s var(--spring),box-shadow .3s}
-  .logo .mark.has-img img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;filter:none}
-  .logo:hover .mark.has-img{transform:scale(1.04);box-shadow:inset 0 0 0 1px rgba(0,0,0,.04),0 4px 8px rgba(0,0,0,.1),0 14px 30px rgba(0,0,0,.16)}
-  [data-theme="dark"] .logo .mark.has-img{box-shadow:0 2px 4px rgba(0,0,0,.45),0 10px 26px rgba(0,0,0,.55)}
+  .logo .mark.has-img img{width:88%;height:46px;max-width:none;max-height:none;object-fit:contain;mix-blend-mode:multiply;
+    filter:drop-shadow(0 2px 3px rgba(0,0,0,.16)) drop-shadow(0 8px 14px rgba(0,0,0,.12));transition:transform .4s var(--spring),filter .3s}
+  .logo:hover .mark.has-img img{transform:scale(1.06);filter:drop-shadow(0 3px 5px rgba(0,0,0,.2)) drop-shadow(0 12px 22px rgba(0,0,0,.16))}
+  [data-theme="dark"] .logo .mark.has-img img{mix-blend-mode:normal;
+    filter:drop-shadow(0 0 1px rgba(255,255,255,.6)) drop-shadow(0 0 8px rgba(255,255,255,.16)) drop-shadow(0 8px 16px rgba(0,0,0,.6))}
+  [data-theme="dark"] .logo:hover .mark.has-img img{filter:drop-shadow(0 0 1px rgba(255,255,255,.75)) drop-shadow(0 0 12px rgba(255,255,255,.22)) drop-shadow(0 12px 22px rgba(0,0,0,.65))}
 
   /* liquid slide transition */
   .slide{transform:translateX(48px) scale(.965);filter:blur(10px);transition:opacity .5s ease,transform .7s var(--spring),filter .6s ease,visibility 0s .7s}
@@ -451,11 +452,11 @@
     transition:left .55s var(--spring),background .4s ease}
   .tswitch .knob svg{width:15px;height:15px;position:absolute;transition:opacity .3s,transform .55s var(--spring)}
   .tswitch .knob .k-sun{color:#f59e0b}
-  .tswitch .knob .k-moon{color:#c7d2fe;opacity:0;transform:rotate(-90deg) scale(.5)}
+  .tswitch .knob .k-moon{color:#fecdd3;opacity:0;transform:rotate(-90deg) scale(.5)}
   [data-theme="dark"] .tswitch .knob{left:calc(100% - 29px);background:linear-gradient(180deg,#3a3d4a,#23252e);box-shadow:0 3px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18)}
   [data-theme="dark"] .tswitch .knob .k-sun{opacity:0;transform:rotate(90deg) scale(.5)}
   [data-theme="dark"] .tswitch .knob .k-moon{opacity:1;transform:none}
-  [data-theme="dark"] .tswitch{background:linear-gradient(135deg,rgba(99,102,241,.32),rgba(99,102,241,.12))}
+  [data-theme="dark"] .tswitch{background:linear-gradient(135deg,rgba(239,77,103,.22),rgba(239,77,103,.07))}
   .tswitch.squish .knob{animation:squish .55s var(--ease)}
   @keyframes squish{0%{width:26px}40%{width:38px}100%{width:26px}}
   .tswitch:active .knob{width:32px}
@@ -912,7 +913,7 @@ const PROJECTS = {
 const COMPANIES = [
   {n:"CEAT", logo:"https://www.ceat.com/content/dam/ceat/website/logo.png", d:"ceat.com"},
   {n:"JK Tyre", logo:"https://dwzytf8fljslz.cloudfront.net/Jk_Logo_Square_036aed0631.svg?format=auto&width=256&quality=75", d:"jktyre.com"},
-  {n:"Michelin", d:"michelin.com"},
+  {n:"Michelin", logo:"https://logotyp.us/file/michelin.svg", d:"michelin.com"},
   {n:"UNO Minda", logo:"https://www.unominda.com/images/logo.png", d:"unominda.com"},
   {n:"Motherson", d:"motherson.com"},
   {n:"JBM Auto", logo:"https://www.jbmgroup.com/wp-content/uploads/2021/09/thumbnail_JBM_Logo-01-01-01_gs.png", d:"jbmgroup.com"},
@@ -926,7 +927,7 @@ const COMPANIES = [
   {n:"GSK", d:"gsk.com"},
   {n:"Emami", d:"emamiltd.in"},
   {n:"Samsonite", logo:"https://www.samsonite.in/on/demandware.static/Sites-MonoSamsoniteIN-Site/-/default/dw0a20b285/images/logo.svg", d:"samsonite.in"},
-  {n:"Racold", d:"racold.com"},
+  {n:"Racold", logo:"https://vectorseek.com/wp-content/uploads/2023/09/Racold-Logo-Vector.svg-.png", d:"racold.com"},
   {n:"TVS Supply Chain Solutions", d:"tvsscs.com"},
   {n:"Rishabh Instruments", logo:"https://rishabh.co.in/uploads/company/LogoWithBox_1.svg", d:"rishabh.co.in"},
   {n:"Mantra Softech", logo:"https://www.mantratec.com/Assets/Images/logo.svg", d:"mantratec.com"},
@@ -1058,7 +1059,7 @@ $("#team").innerHTML = TEAM.map(m => {
 const root = document.documentElement, themeBtn = $("#themeToggle"), themeMeta = $('meta[name="theme-color"]');
 function setThemeAttrs(t){
   root.setAttribute("data-theme", t);
-  themeMeta.setAttribute("content", t === "dark" ? "#07080c" : "#eef0f5");
+  themeMeta.setAttribute("content", t === "dark" ? "#0a090b" : "#fbf6f7");
   themeBtn.setAttribute("aria-checked", t === "dark");
   $$(".seg [data-set]").forEach(b => b.setAttribute("aria-checked", b.dataset.set === t));
 }
